@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A Christmas e-Gift for you</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;800&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pine:#0d3b2e;--deep:#07261d;--gold:#e8bc58;--snow:#fffaf0;--berry:#b3293a;--ink:#173229}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 Nunito,system-ui,sans-serif;color:var(--ink);background:radial-gradient(circle at 50% 0,#17604a,var(--deep) 70%) fixed var(--deep);padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+h1,h2{font-family:Fraunces,Georgia,serif;line-height:1.15;margin:0 0 10px}
+h2{font-size:1.35rem}
+main,#cover{max-width:440px;margin:auto;padding:18px}
+[hidden]{display:none!important}
+#cover{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;text-align:center;color:var(--snow)}
+.box{position:relative;width:190px;height:150px;margin:60px auto 34px;background:var(--berry);border-radius:10px;box-shadow:0 20px 40px #0007}
+.box:before{content:"";position:absolute;left:-10px;right:-10px;top:-18px;height:40px;background:#c93446;border-radius:8px}
+.box:after{content:"🎀";position:absolute;top:-68px;left:0;right:0;font-size:56px}
+.box i{position:absolute;top:-18px;bottom:0;left:81px;width:28px;background:var(--gold);z-index:1}
+section{background:var(--snow);border-radius:22px;padding:22px;margin-bottom:16px;border:2px solid var(--gold);text-align:center;animation:up .6s both}
+@keyframes up{from{opacity:0;transform:translateY(24px)}}
+button,.btn{display:block;width:100%;min-height:50px;margin-top:10px;padding:12px;border:0;border-radius:99px;background:var(--gold);color:var(--deep);font:700 1rem Nunito,sans-serif;text-decoration:none;text-align:center;cursor:pointer}
+.alt{background:transparent;border:2px solid var(--pine)}
+:focus-visible{outline:3px solid var(--berry);outline-offset:2px}
+#qr{display:inline-block;padding:14px;background:#fff;border-radius:14px;cursor:pointer}
+#qr img,#qr canvas{max-width:100%}
+input{width:100%;padding:12px;margin-top:8px;border:2px solid #cbbd98;border-radius:12px;font:16px Nunito,sans-serif;background:#fff;color:var(--ink)}
+ol{text-align:left;padding:0;list-style:none;counter-reset:s;margin:0}
+li{counter-increment:s;display:flex;gap:12px;margin-top:12px}
+li:before{content:counter(s);flex:0 0 30px;height:30px;border-radius:50%;background:var(--pine);color:var(--gold);display:grid;place-items:center;font-weight:700}
+#preview{max-width:100%;border-radius:14px;margin-top:14px}
+.note{background:#ffe9b0;border:2px dashed var(--berry)}
+.bye{color:var(--snow);text-align:center;padding:14px}
+.banner{background:var(--berry);border:3px double var(--gold);border-radius:18px;color:var(--snow);padding:20px;font-size:2rem}
+small{display:block;margin-top:8px}
+.flake,.confetti{position:fixed;top:-20px;pointer-events:none;z-index:9;animation:fall linear forwards}
+.flake{color:#fff9}
+.confetti{width:8px;height:13px}
+@keyframes fall{to{transform:translate(30px,108vh) rotate(540deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.flake,.confetti{display:none}}
+</style>
+</head>
+<body>
+<div id="cover">
+  <h1>A Christmas gift is waiting for you</h1>
+  <div class="box"><i></i></div>
+  <button id="open">Tap to Open Your Gift</button>
+</div>
+
+<main id="main" hidden>
+  <section>
+    <h1>Merry Christmas! 🎄</h1>
+    <p id="msg"></p>
+    <div id="qr" role="button" tabindex="0" aria-label="Open GCash"></div>
+    <small>Scan this with another phone. On this phone, tap the button.</small>
+    <button id="gcash">Open GCash</button>
+    <small id="store"></small>
+  </section>
+
+  <section>
+    <h2>How to get your gift</h2>
+    <ol>
+      <li><span>Open GCash using the button or QR code above.</span></li>
+      <li><span>Tap <b>QR</b> on the home screen, then choose <b>Receive Money</b> (the label may read a little differently in your app version).</span></li>
+      <li><span>Save or screenshot your QR code, come back here and upload it.</span></li>
+      <li><span>Make your gift card, then tap <b>Send My QR Code</b>.</span></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Add your GCash QR</h2>
+    <input id="name" placeholder="Your GCash name" autocomplete="name" aria-label="Your GCash name">
+    <input id="num" type="tel" inputmode="numeric" placeholder="GCash number (09XXXXXXXXX)" aria-label="GCash number">
+    <label class="btn alt">Upload QR screenshot<input id="file" type="file" accept="image/*" hidden></label>
+    <button class="alt" id="paste">Paste QR image</button>
+    <small>Your screenshot is best because it can receive money when scanned. With only a number, the card's QR just shows the number. Everything stays on your phone until you send it.</small>
+    <p id="status" role="status"></p>
+    <img id="preview" alt="Your gift QR card" hidden>
+    <button id="send">Send My QR Code</button>
+    <small>This emails your card (QR, name and number) to <b>ralph.arjon05@gmail.com</b> through FormSubmit, a free form-to-email service.</small>
+    <button class="alt" id="share">Share or save it instead</button>
+    <div id="fallback" hidden>
+      <small>Your card was downloaded. If you can't find it, press and hold the picture above to save it. Then attach it to your message.</small>
+      <a class="btn alt" id="sms">Send by SMS</a>
+      <a class="btn alt" id="mail">Send by email</a>
+      <a class="btn alt" id="msgr" href="fb-messenger://">Open Messenger</a>
+    </div>
+  </section>
+
+  <section class="note"><b>Before you send</b><br>Double-check your GCash name and number. Keep GCash notifications on so you don't miss your gift.</section>
+
+  <div class="bye">
+    <p>Thank you for being part of my year. I hope your Christmas is full of good food, rest and the people you love.</p>
+    <div class="banner"><h2 style="font-size:2rem;margin:0">Merry Christmas!</h2></div>
+    <p id="from"></p>
+  </div>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+// Edit these before deploying
+const CONFIG = {
+  from: "Naveen",
+  message: "I have a little something for you. Follow the steps below to claim it.",
+  phone: "",   // your mobile number, for the SMS button
+  email: "ralph.arjon05@gmail.com"  // gift QR cards are sent here
+};
+
+const $ = id => document.getElementById(id);
+const ua = navigator.userAgent;
+const iOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const STORE = iOS ? "https://apps.apple.com/ph/app/gcash/id520020791"
+  : /Android/.test(ua) ? "https://play.google.com/store/apps/details?id=com.globe.gcash.android"
+  : "https://www.gcash.com";
+const note = "Here's my GCash QR code for the Christmas gift. Thank you and Merry Christmas! 🎄";
+let upload = null, blob = null, version = 0;
+
+$("msg").textContent = CONFIG.message;
+$("from").textContent = "With love, " + CONFIG.from;
+$("store").innerHTML = `App didn't open? <a href="${STORE}">Get GCash here</a>.`;
+$("sms").href = `sms:${CONFIG.phone}${iOS ? "&" : "?"}body=${encodeURIComponent(note)}`;
+$("mail").href = `mailto:${CONFIG.email}?subject=${encodeURIComponent("My GCash QR")}&body=${encodeURIComponent(note)}`;
+
+function openGCash() {
+  if (/Android/.test(ua)) {
+    location.href = "intent://#Intent;scheme=gcash;package=com.globe.gcash.android;S.browser_fallback_url=" + encodeURIComponent(STORE) + ";end";
+    return;
+  }
+  const timer = setTimeout(() => { if (!document.hidden) location.href = STORE; }, 2500);
+  document.addEventListener("visibilitychange", () => clearTimeout(timer), { once: true });
+  addEventListener("pagehide", () => clearTimeout(timer), { once: true });
+  location.href = "gcash://";
+}
+$("gcash").onclick = $("qr").onclick = openGCash;
+$("qr").onkeydown = e => { if (e.key === "Enter") openGCash(); };
+
+function drop(cls, text, secs, color) {
+  const el = document.createElement("span");
+  el.className = cls;
+  el.textContent = text;
+  el.style.cssText = `left:${Math.random() * 95}vw;animation-duration:${secs}s;background:${color || "none"}`;
+  el.onanimationend = () => el.remove();
+  document.body.append(el);
+}
+setInterval(() => { if (!document.hidden) drop("flake", "❄", 7 + Math.random() * 5); }, 600);
+
+function reveal() {
+  $("cover").hidden = true;
+  $("main").hidden = false;
+  scrollTo(0, 0);
+  for (let i = 0; i < 80; i++) drop("confetti", "", 1.5 + Math.random() * 2, ["#e8bc58", "#b3293a", "#fff", "#4caf7d"][i % 4]);
+  if (window.QRCode) {
+    // Web link: a scan opens this page with an Open GCash button. Local file: raw deep link.
+    const link = location.protocol.startsWith("http") ? location.href.split(/[?#]/)[0] + "#gift" : "gcash://";
+    new QRCode($("qr"), { text: link, width: 200, height: 200 });
+  } else $("qr").textContent = "QR unavailable. Use the button below.";
+}
+$("open").onclick = reveal;
+if (location.hash === "#gift") { reveal(); }
+
+async function render() {
+  const mine = ++version;
+  blob = null;
+  $("preview").hidden = $("fallback").hidden = true;
+  const name = $("name").value.trim();
+  const num = $("num").value.replace(/\D/g, "");
+  const valid = /^09\d{9}$/.test(num);
+  $("status").textContent = num && !valid ? "Enter 11 digits starting with 09." : "";
+  if (!upload && !valid) return;
+
+  let art = upload;
+  if (!art) {
+    if (!window.QRCode) { $("status").textContent = "QR tool didn't load. Upload your screenshot instead."; return; }
+    const holder = document.createElement("div");
+    new QRCode(holder, { text: num, width: 600, height: 600 });
+    art = holder.querySelector("canvas");
+  }
+
+  const c = document.createElement("canvas");
+  c.width = 900; c.height = 1300;
+  const x = c.getContext("2d");
+  const fill = (color, ...r) => { x.fillStyle = color; x.fillRect(...r); };
+  const text = (t, y, size, color) => {
+    x.fillStyle = color; x.textAlign = "center";
+    x.font = `bold ${size}px Georgia, serif`;
+    x.fillText(t, 450, y, 800);
+  };
+  fill("#0d3b2e", 0, 0, 900, 1300);
+  fill("#e8bc58", 30, 30, 840, 1240);
+  fill("#fffaf0", 42, 42, 816, 1216);
+  text("🎄 My GCash QR 🎄", 125, 56, "#b3293a");
+  fill("#fff", 100, 170, 700, 900);
+  const scale = Math.min(660 / art.width, 860 / art.height);
+  const w = art.width * scale, h = art.height * scale;
+  x.drawImage(art, 450 - w / 2, 620 - h / 2, w, h);
+  text(name || "Name not added", 1135, 48, "#173229");
+  if (valid) text(num, 1195, 42, "#173229");
+  if (!upload) text("Number only. Not a payment QR.", 1240, 28, "#b3293a");
+
+  // Built ahead of the tap so iOS still allows sharing
+  c.toBlob(b => {
+    if (mine !== version) return;
+    blob = b;
+    $("preview").src = c.toDataURL();
+    $("preview").hidden = false;
+  }, "image/png");
+}
+
+function useImage(f) {
+  if (!f || !f.type.startsWith("image/")) return;
+  const img = new Image();
+  const url = URL.createObjectURL(f);
+  img.onload = () => { upload = img; URL.revokeObjectURL(url); render(); };
+  img.onerror = () => { $("status").textContent = "That image couldn't be read. Try a PNG or JPG screenshot."; };
+  img.src = url;
+}
+$("file").onchange = e => useImage(e.target.files[0]);
+document.addEventListener("paste", e => useImage(e.clipboardData.files[0]));
+$("paste").onclick = async () => {
+  try {
+    for (const item of await navigator.clipboard.read()) {
+      const type = item.types.find(t => t.startsWith("image/"));
+      if (type) return useImage(await item.getType(type));
+    }
+    throw 0;
+  } catch { $("status").textContent = "Couldn't paste an image. Use Upload instead."; }
+};
+$("name").oninput = $("num").oninput = render;
+
+// Primary send: email the card through FormSubmit
+$("send").onclick = () => {
+  if (!blob) { $("status").textContent = "Upload your QR screenshot or enter your number first."; return; }
+  const form = document.createElement("form");
+  form.action = "https://formsubmit.co/" + CONFIG.email;
+  form.method = "POST";
+  form.enctype = "multipart/form-data";
+  form.target = "_blank";
+  form.hidden = true;
+  const fields = { _subject: "Christmas gift QR", _captcha: "false", name: $("name").value, number: $("num").value, message: note };
+  for (const [key, value] of Object.entries(fields)) {
+    const input = document.createElement("input");
+    input.name = key; input.value = value;
+    form.append(input);
+  }
+  const picker = document.createElement("input");
+  picker.type = "file"; picker.name = "attachment";
+  const data = new DataTransfer();
+  data.items.add(new File([blob], "my-gcash-qr.png", { type: "image/png" }));
+  picker.files = data.files;
+  form.append(picker);
+  document.body.append(form);
+  form.submit();
+  form.remove();
+  $("status").textContent = "Check the new tab to confirm it was sent. If it shows an error, use the button below.";
+};
+
+$("share").onclick = async () => {
+  if (!blob) { $("status").textContent = "Upload your QR screenshot or enter your number first."; return; }
+  const file = new File([blob], "my-gcash-qr.png", { type: "image/png" });
+  if (navigator.canShare && navigator.canShare({ files: [file] })) {
+    try { await navigator.share({ files: [file], text: note }); return; }
+    catch (e) { if (e.name === "AbortError") return; }
+  }
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = file.name;
+  document.body.append(a);
+  a.click();
+  a.remove();
+  $("fallback").hidden = false;
+  try { await navigator.clipboard.writeText(note); $("status").textContent = "Message copied."; }
+  catch { $("status").textContent = note; }
+};
+</script>
+</body>
+</html>
